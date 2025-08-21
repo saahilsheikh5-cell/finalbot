@@ -1,0 +1,4 @@
+my-crypto-bot/
+│── index.py
+│── requirements.txt
+│── Dockerfile

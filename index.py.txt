@@ -1,0 +1,32 @@
+import telebot
+import requests
+import numpy as np
+import os
+from flask import Flask
+import threading
+
+# Telegram Bot Token (set this in Render dashboard → Environment variables)
+TOKEN = os.getenv("7638935379:AAEmLD7JHLZ36Ywh5tvmlP1F8xzrcNrym_Q")
+bot = telebot.TeleBot(TOKEN)
+
+# Example command
+@bot.message_handler(commands=['start'])
+def send_welcome(message):
+    bot.reply_to(message, "🚀 Welcome to SaahilCryptoBot on Render!")
+
+# Function to run the bot
+def run_bot():
+    bot.polling(non_stop=True)
+
+# Flask server (to keep Render happy)
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Bot is running on Render ✅"
+
+if __name__ == "__main__":
+    # Run bot in background thread
+    threading.Thread(target=run_bot).start()
+    # Start Flask server
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
